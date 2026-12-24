@@ -1,0 +1,20 @@
+{
+  "name": "kaigao-east",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "开封高中东校区三维校园漫游",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node check.mjs",
+    "photo-gaps": "node photo-gaps.mjs"
+  },
+  "dependencies": {
+    "clipper-lib": "^6.4.2",
+    "three": "0.182.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.3",
+    "playwright-core": "1.58.2"
+  }
+}

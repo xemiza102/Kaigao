@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开封高中东校区 · 楼梯间改前改后</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f7f5ed;color:#1b3933;margin:0 auto;padding:clamp(14px,3vw,32px);max-width:1020px;font:15px/1.7 "Microsoft YaHei",sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;color:#9c452e;font-weight:600;letter-spacing:.04em}
+h1{margin:14px 0 3px;font:700 clamp(26px,4vw,38px)/1.5 STKaiti,KaiTi,serif}
+p{margin:0 0 16px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+a,button{border:none;text-decoration:none;border-radius:12px;padding:9px 10px;font:inherit;cursor:pointer;color:#224c3d;background:#e7ebe2}
+a,button[aria-pressed=true]{background:#205145;color:white}
+section{margin:13px auto 7px;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1.44;background:#d8dcd1;--x:35%}
+img,input{position:absolute;width:100%;height:100%;inset:0;object-fit:cover}
+#before{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+aside{position:absolute;top:14px;left:12px;right:12px;display:flex;justify-content:space-between}
+b{color:white;background:#1b3933da;padding:4px 10px;border-radius:8px;font-size:13px}
+i{position:absolute;left:var(--x);top:0;bottom:0;width:2px;background:white;transform:translate(-50%)}
+i:after{position:absolute;top:50%;content:'↔';transform:translate(-50%,-50%);background:white;color:#205145;width:40px;text-align:center;line-height:40px;border-radius:50%;box-shadow:0 1px 7px #0004;font-size:23px;font-style:normal}
+input{opacity:0;cursor:ew-resize;touch-action:pan-y;margin:0}
+section:focus-within{outline:2px solid #205145;outline-offset:2px}
+small{display:block;color:#537069;margin:9px 0 10px}
+@media(max-width:525px){button{padding:10px 1px;font-size:14px}body{font-size:14px}}
+</style>
+<header>开封高中　·　东校区<a href="index.html">进入校园漫游 ↗</a></header>
+<h1>教学楼的四处楼梯间</h1>
+<p>拖动分隔线，对比相同视角下的两个模型。</p>
+<nav><button>左前楼</button><button>左后楼</button><button>右前楼</button><button>右后楼</button></nav>
+<section><img id="after" alt="新版"><img id="before" alt="上一版"><aside><b>上一版</b><b>新版</b></aside><i></i><input type="range" value="35" aria-label="旧版所占比例"></section>
+<small>左右以从校门向里看为准。两边都是模型截图，外挑尺寸和楼梯转折按照片比例估算。</small>
+<p id="note"></p>
+<p>进入漫游后点右上角「楼梯」，再选「走楼梯」。左前楼和左后楼的一至三层可经最左侧走廊相通，朝围墙的一面封闭。</p>
+<script>
+const $=s=>document.querySelector(s),tabs=[...document.querySelectorAll('button')]
+function select(i){
+ const name=['front','rear','front-pair','rear-pair'][i]
+ for(const type of ['after','before'])$('#'+type).src='preview/'+name+'-'+type+'.jpg'
+ tabs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i))
+ $('#note').textContent=i%2?'后排的白色楼梯间向外挑出，能看见转折的梯段、平台和深蓝色栏杆。':'前排楼梯间从主墙面突出，坡檐和石材墙垛围合两面转角玻璃，透过玻璃能看见梯段。'
+}
+tabs.forEach((b,k)=>b.onclick=()=>select(k))
+$('input').oninput=e=>$('section').style.setProperty('--x',e.target.value+'%')
+select(0)
+</script>
+</html>

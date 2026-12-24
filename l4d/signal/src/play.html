@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>开高求生 · 余光</title><style>/*STYLE*/</style></head>
+<body>
+<canvas id="scene" aria-label="东校区 · 余光"></canvas><div id="shade"></div><div class="dust"></div>
+<main id="hud" hidden>
+ <section id="goal"><div class="small"><span id="number"></span>　应急频道</div><h2 id="task"></h2><div id="hint"></div><div id="track"><i></i></div></section>
+ <div id="util"><button id="audio">声音</button><button id="menu">暂停</button></div>
+ <div id="pulse">◇</div><div id="combo"></div>
+ <div id="actions"><div id="floorLabel"></div><button id="up">上楼</button><button id="down">下楼</button><button id="across">走到后楼</button><button id="front">去前楼</button><button id="back">去后楼</button><button id="pause">停止带路</button></div>
+ <div id="dpad"><button data-key="KeyW">↑</button><button data-key="KeyA">←</button><button data-key="KeyS">↓</button><button data-key="KeyD">→</button></div>
+ <div id="vitals"><strong id="shield"></strong><span>护盾</span> <div id="bar"><i></i></div></div>
+ <div id="tally"></div>
+ <button id="swing" aria-label="挥击"><svg viewBox="0 0 72 56" fill="currentColor"><path d="M6 43Q31 46 66 4Q49 37 19 48ZM30 47Q52 38 65 21Q54 42 39 51Z"/></svg>挥击</button>
+ <div id="dial" hidden><div></div></div><button id="beacon" hidden>发送信号　E</button>
+</main>
+<section id="cover">
+ <div class="top"><div class="logo"><svg viewBox="0 0 44 26" fill="none" stroke="currentColor" stroke-width="3"><path d="M1 14h10l4-8 6 16 6-20 5 12h11"/></svg>开高求生 <b>/</b> SIGNAL</div><button id="quality">画质</button></div>
+ <article><div class="small" id="chapter">东校区　 /　 丧尸危机</div>
+ <h1 id="title">余光</h1><div class="en" id="en">AFTERGLOW</div>
+ <p id="story">停电后，发光的孢尸从雨雾里浮了出来。<br>用光弧杖驱散它们，接通失联的救援电台。</p>
+ <div class="controls"><button class="go" id="start">开始行动　 →</button><button id="again" hidden>重新开始</button><button id="free">自由探索</button></div>
+ <div id="freeMenu" hidden> <button>左前楼</button><button>左后楼</button><button>右前楼</button><button>右后楼</button><button>广场</button></div></article>
+ <div class="bottom">WASD 移动　 /　 拖动转向　 /　 点击或空格挥击　 /　 Esc 暂停</div>
+</section>
+<div id="loader">正在接入应急频道…</div>
+<script>/*SCRIPT*/</script></body></html>

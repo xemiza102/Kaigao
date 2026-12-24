@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0d1520">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>开高求生 · 东校区突围</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main id="game">
+  <canvas id="scene" aria-label="开封高中东校区求生突围三维场景"></canvas>
+
+  <!-- Full-screen edge effects -->
+  <div id="fx-hurt"></div>
+  <div id="fx-bile"></div>
+  <div id="fx-low"></div>
+
+  <!-- 3D projected objective marker -->
+  <div id="obj-pin" hidden>
+    <span class="pin-dot"></span>
+    <span id="obj-pin-text">办公楼正门 · 100m</span>
+  </div>
+
+  <!-- Center crosshair & hitmarker -->
+  <div id="crosshair" hidden>
+    <i class="ch-t"></i><i class="ch-b"></i><i class="ch-l"></i><i class="ch-r"></i>
+    <b class="ch-dot"></b>
+    <div id="hitmark"></div>
+  </div>
+
+  <!-- In-game HUD -->
+  <div id="hud" hidden>
+    <!-- Top bar: Minimap | Objective | Utility icons -->
+    <div class="hud-top">
+      <div class="minimap-wrap">
+        <canvas id="minimap" width="128" height="134"></canvas>
+        <div id="wave-badge" hidden>尸潮</div>
+      </div>
+
+      <div class="obj-center">
+        <div id="obj-banner">
+          <div id="obj-stage">STAGE 1/4</div>
+          <div id="obj-title">突破正门广场</div>
+          <div id="obj-sub">穿过铁北街校门前往办公楼</div>
+        </div>
+        <div id="tank-bar" hidden>
+          <span class="tank-label">暴君 · TANK</span>
+          <div class="tank-track"><div id="tank-fill"></div></div>
+        </div>
+        <div id="radio-box" hidden></div>
+      </div>
+
+      <div class="hud-utils">
+        <button id="btn-auto" class="util-btn" aria-pressed="false" title="自动开火">自动</button>
+        <button id="btn-light" class="util-btn on" aria-pressed="true" title="手电筒">电筒</button>
+        <button id="btn-mute" class="util-btn" aria-pressed="false" title="静音">音效</button>
+        <button id="btn-pause" class="util-btn" title="暂停">暂停</button>
+      </div>
+    </div>
+
+    <!-- Bottom status bar (HP + Squad + Weapons) -->
+    <div class="hud-bottom">
+      <div class="squad-row">
+        <div class="player-hp-card">
+          <div class="hp-head">
+            <span class="hp-label">生命值</span>
+            <span id="hp-num">100</span>
+          </div>
+          <div class="hp-track">
+            <div id="hp-fill"></div>
+            <div id="hp-temp"></div>
+          </div>
+        </div>
+        <div id="mates"></div>
+      </div>
+
+      <div class="weapon-row">
+        <div class="ammo-box">
+          <span id="w-name">M16 步枪</span>
+          <div class="ammo-nums"><strong id="ammo-mag">30</strong><span id="ammo-res">/ 180</span></div>
+          <div id="reload-bar" hidden><div id="reload-fill"></div></div>
+        </div>
+        <div class="w-pills">
+          <button data-w="0" class="w-pill on">步枪</button>
+          <button data-w="1" class="w-pill">霰弹</button>
+          <button data-w="2" class="w-pill">手枪</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Touch controls layer -->
+    <div id="joy-zone" aria-label="移动摇杆区">
+      <div id="joy-base">
+        <div id="joy-knob"></div>
+      </div>
+    </div>
+    <div id="look-zone" aria-label="视角滑动区"></div>
+
+    <div id="touch-actions">
+      <button id="btn-heal" class="act-btn act-heal" aria-label="使用急救包">急救<b id="med-badge">1</b></button>
+      <button id="btn-reload" class="act-btn act-reload" aria-label="换弹">换弹</button>
+      <button id="btn-shove" class="act-btn act-shove" aria-label="推击">推击</button>
+      <button id="btn-fire" class="act-btn act-fire" aria-label="开火">开火</button>
+    </div>
+
+    <div id="kills-chip">击杀 <b id="kill-num">0</b></div>
+  </div>
+
+  <!-- Title / Start Overlay -->
+  <section id="overlay-title" class="overlay">
+    <div class="panel title-panel">
+      <div class="eyebrow">KAIFENG HIGH SCHOOL · EAST CAMPUS</div>
+      <h1>开高求生</h1>
+      <div class="subtitle">东校区突围行动</div>
+      <p class="lead">夜幕笼罩铁北街。与三名队友配合，穿过升旗广场、图书馆、青砖展览馆与篮球场铁门，坚守 400 米操场等待救援直升机！</p>
+      <div class="diff-row" role="group" aria-label="选择难度">
+        <button data-diff="normal" class="diff-btn on">普通</button>
+        <button data-diff="expert" class="diff-btn">专家</button>
+      </div>
+      <button id="btn-start" class="primary-btn">开始突围</button>
+      <div class="ctrl-hints">
+        <span><b>手机：</b>左摇杆移动 · 右滑瞄准 · 可开自动开火</span>
+        <span><b>电脑：</b>WASD 移动 · 鼠标瞄准/左键射击 · 右键推击 · R 换弹 · Q 急救 · 1/2/3 切枪 · F 手电</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pause Overlay -->
+  <section id="overlay-pause" class="overlay" hidden>
+    <div class="panel">
+      <h2>行动暂停</h2>
+      <p class="lead">当前阶段：<span id="pause-stage">突破正门广场</span></p>
+      <div class="btn-stack">
+        <button id="btn-resume" class="primary-btn">继续突围</button>
+        <button id="btn-restart-p" class="ghost-btn">重新开始</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- End / Debrief Overlay -->
+  <section id="overlay-end" class="overlay" hidden>
+    <div class="panel">
+      <div id="end-eyebrow" class="eyebrow">EXTRACTION COMPLETE</div>
+      <h2 id="end-title">成功撤离！</h2>
+      <p id="end-sub" class="lead">小队已登上救援直升机离开东校区。</p>
+      <div class="stats-grid">
+        <div><span>用时</span><strong id="st-time">00:00</strong></div>
+        <div><span>击杀</span><strong id="st-kills">0</strong></div>
+        <div><span>爆头</span><strong id="st-heads">0</strong></div>
+        <div><span>命中率</span><strong id="st-acc">0%</strong></div>
+      </div>
+      <button id="btn-replay" class="primary-btn">再玩一局</button>
+    </div>
+  </section>
+</main>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

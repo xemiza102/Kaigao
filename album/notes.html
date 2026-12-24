@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>东校区校舍核对册 · 2022—2025</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f6f4ee;color:#183f37;margin:0;font:16px/1.75 system-ui,"Microsoft Yahei",sans-serif}
+main{max-width:1060px;padding:24px clamp(17px,4vw,45px) 60px;margin:auto}
+nav{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600;letter-spacing:.05em;border-bottom:1px solid #b7c7bf;padding-bottom:12px}
+a{color:#21534a;text-underline-offset:4px}
+nav a{font-size:14px}
+h1,h2{font-family:"Songti SC",SimSun,serif;line-height:1.35}
+h1{font-size:clamp(26px,4vw,43px);margin:24px 0 9px}
+h2{font-size:23px;margin:9px 0 6px}
+p{margin:6px 0 9px}
+small{color:#526c64;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 24px;margin:24px 0}
+img{width:100%;aspect-ratio:16/9;display:block;border-radius:6px;object-fit:cover}
+b{font:600 13px Arial;color:#9a492d;letter-spacing:.06em}
+aside{background:#e6ede7;padding:16px 19px;border-left:3px solid #1b5c4d}
+@media(max-width:670px){.grid{grid-template-columns:1fr}nav{font-size:14px}h2{font-size:21px}}
+</style>
+<main>
+<nav>开封高中 · 东校区本部<a href="index.html">打开校园漫游 ↗</a></nav>
+<h1>校舍核对册　2022—2025</h1>
+<p>以在校回忆为准。下图均为修改后的模型截图，点图可看大图。页内短编号是“校园图片”中原文件名的前六位，便于查回原图。照片拍摄年份未逐一确认。</p>
+<small>本次按影像修正室外外观，沿用旧版校园大致布局。题字有助于辨认建筑，单凭一块牌子无法确定整栋楼的用途。</small>
+<div class="grid" id="cards"></div>
+<aside><strong>还有哪些地方需要保留判断？</strong>
+<p>教学区两侧各有前后两排、外端相连，两侧教学楼和办公楼的连通关系来自校友回忆。连接的具体形式和高度仍是示意，未采纳误发的中央架空连廊说法。两处露天空地按校友纠正留空。</p>
+<p>青砖平房能从灰砖、红瓦和圆形装饰辨认，尚不能把每一排分别指定为校史馆或钱学森展览馆。配楼的具体用途、两栋楼衔接处的形状和不同年份的绿化变化也待核。</p>
+</aside>
+</main>
+<script>
+const rows=[
+['library','图书馆','本人确认 · 2294b5 / c2cece','在校时仍供图书阅览。保留金色楼名与木色横匾，增加凸出的竖向壁柱、窗台线脚和混凝土雨棚的厚度。'],
+['complex','综合楼','照片题字 · f659b4 / fff6f7 / b86f6b','综合楼也有“图书阅览中心”标识。两处都可以提供阅览服务，不能由此推断老楼停用。突出玻璃与浅色墙面分区，调整横向挑板。'],
+['lab','科技楼与实验楼的称呼','照片题字与校友回忆 · edf9a3','照片同一立面写有“科技楼”和“体育活动中心”。沿用校友对实验楼的称呼，不据此多建一座体育馆。与综合楼相连的关系由校友确认。'],
+['canteen','餐厅','照片题字 · 6afe9e','校友称为食堂，照片题字为“餐厅”。按照片加深横向百叶，拆分深色幕墙和玻璃腰带，增加石材竖柱与柱头线脚。'],
+['hall','老礼堂','旧称与外形 · f1f9bb','灰瓦坡顶、阶梯形砖砌山墙和五角星是最明显的特征。调低原来过陡的屋脊，改用凸起的浮雕和浅色压顶。'],
+['report','报告厅','照片题字 · 650a6a','蓝色题字、挑檐和红褐色台阶与老礼堂的山墙差别明显。两者在模型中分别保留，不用相近的功能替代建筑辨认。'],
+['office','办公楼','多张外观 · 03cbe9 / 6ea23a / e0eb7c','修整中央高起屋冠、两翼深色坡檐、拱廊和檐口。照片中的装饰和临时布置存在差别，模型不按单张活动照还原。'],
+['teaching','教学楼','多张外观 · a56ff4 / 82f18c / 7708b0','前排深色水平带与浅墙相间，照片中上层柱子成对出现。改为分开的圆柱和共享柱座，收窄外挑玻璃部分。后排保留白色框架的区别。'],
+['stand','运动场看台','视频 ea54ed · 01:18—01:26','视频背景中能辨认红褐色薄挑檐、较暗的支撑和浅灰混凝土看台。模型降低了厚重顶盖的视觉比例，重做阶梯和侧边色带。'],
+['clock','纪念钟','照片 5bae39 · 视频 1c945f 约 03:26','照片与视频背景都能看见石质钟体和圆形表盘。调整了基座线脚与挑檐下的托块。表盘、校徽和题字细节为示意。']
+]
+document.getElementById('cards').innerHTML=rows.map(([id,title,ref,copy],i)=>'<article><a href="preview/'+id+'.jpg"><img src="preview/'+id+'.jpg" alt="'+title+'模型"></a><h2><b>'+String(i+1).padStart(2,'0')+'</b>　'+title+'</h2><small>'+ref+'</small><p>'+copy+'</p></article>').join('')
+</script>
+</html>
